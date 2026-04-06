@@ -1,0 +1,230 @@
+/* ── Hero Section ───────────────────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero__glow {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 700px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(255, 107, 0, 0.07) 0%, transparent 70%);
+  pointer-events: none;
+  border-radius: 50%;
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 64px;
+  padding: 120px 0 80px;
+  width: 100%;
+}
+
+.hero__content {
+  flex: 1;
+}
+
+.hero__badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero__badge-dot {
+  width: 6px;
+  height: 6px;
+  background: #22c55e;
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.hero__name {
+  font-family: var(--font-heading);
+  font-size: clamp(52px, 8vw, 88px);
+  color: var(--white);
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  margin-bottom: 4px;
+}
+
+.hero__name--orange {
+  font-family: var(--font-heading);
+  font-size: clamp(52px, 8vw, 88px);
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, var(--orange), var(--orange-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero__role {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  min-height: 28px;
+}
+
+.hero__role-line {
+  width: 32px;
+  height: 1px;
+  background: var(--orange);
+  flex-shrink: 0;
+}
+
+.hero__role-text {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  color: var(--gray-300);
+}
+
+.hero__cursor {
+  display: inline-block;
+  width: 2px;
+  height: 16px;
+  background: var(--orange);
+  margin-left: 2px;
+  vertical-align: middle;
+  animation: blink 1s step-end infinite;
+}
+
+.hero__bio {
+  font-size: 15px;
+  color: var(--gray-500);
+  max-width: 480px;
+  line-height: 1.75;
+  margin-bottom: 36px;
+}
+
+.hero__buttons {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.hero__social {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.hero__social-label {
+  font-size: 11px;
+  color: var(--gray-600);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.hero__social-link {
+  color: var(--gray-500);
+  transition: color 0.2s;
+  display: flex;
+  align-items: center;
+}
+
+.hero__social-link:hover {
+  color: var(--orange);
+}
+
+/* Stats card */
+.hero__stats {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--orange-border);
+  min-width: 260px;
+}
+
+.hero__stat {
+  background: var(--black-100);
+  padding: 28px 24px;
+  text-align: center;
+}
+
+.hero__stat-value {
+  font-family: var(--font-heading);
+  font-size: 42px;
+  color: var(--orange);
+  line-height: 1;
+  display: block;
+}
+
+.hero__stat-label {
+  font-size: 11px;
+  color: var(--gray-500);
+  margin-top: 6px;
+  letter-spacing: 0.05em;
+}
+
+/* Scroll indicator */
+.hero__scroll {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--gray-600);
+  font-size: 10px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  animation: bounce 2s ease-in-out infinite;
+  transition: color 0.2s;
+}
+
+.hero__scroll:hover {
+  color: var(--gray-400);
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .hero__inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 40px;
+    padding-top: 100px;
+  }
+
+  .hero__badge,
+  .hero__role,
+  .hero__social {
+    justify-content: center;
+  }
+
+  .hero__bio {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero__buttons {
+    justify-content: center;
+  }
+
+  .hero__stats {
+    min-width: 280px;
+  }
+}
