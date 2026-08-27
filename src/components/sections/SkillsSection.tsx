@@ -1,5 +1,4 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
 import type { SkillCategory } from "@/types";
 
 const FALLBACK_CATEGORIES = [
@@ -40,31 +39,6 @@ const TECH_PILLS = [
   "Git","Linux","REST API","GraphQL",
 ];
 
-function AnimatedBar({ percentage }: { percentage: number }) {
-  const [width, setWidth] = useState(0);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setTimeout(() => setWidth(percentage), 150);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.4 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, [percentage]);
-
-  return (
-    <div className="skill-bar__track" ref={ref}>
-      <div className="skill-bar__fill" style={{ width: `${width}%` }} />
-    </div>
-  );
-}
-
 export default function SkillsSection({ categories }: { categories: SkillCategory[] }) {
   const display = categories.length > 0 ? categories : FALLBACK_CATEGORIES;
 
@@ -80,15 +54,11 @@ export default function SkillsSection({ categories }: { categories: SkillCategor
           {display.map((cat) => (
             <div key={cat.id} className="skill-card">
               <h3 className="skill-card__title">{cat.name}</h3>
-              {cat.skills.map((skill) => (
-                <div key={skill.id} className="skill-bar">
-                  <div className="skill-bar__header">
-                    <span className="skill-bar__name">{skill.name}</span>
-                    <span className="skill-bar__pct">{skill.percentage}%</span>
-                  </div>
-                  <AnimatedBar percentage={skill.percentage} />
-                </div>
-              ))}
+              <div className="skill-card__tags">
+                {cat.skills.map((skill) => (
+                  <span key={skill.id} className="skill-tag">{skill.name}</span>
+                ))}
+              </div>
             </div>
           ))}
         </div>
